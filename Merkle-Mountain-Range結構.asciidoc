@@ -1,0 +1,28 @@
+MMR(Merkle Mountain Range)的儲存結構就是多棵不同高度的Full Merkle Tree
+
+           G
+         /   \
+       /       \
+     C           F
+   /   \       /   \
+  A     B     D     E     H
+ / \   / \   / \   / \   / \
+00 01 02 03 04 05 06 07 08 09 10
+
+如圖，11個Blockhash值組成3棵Tree，分別是Block#00-#07的8個區塊組成高度3的Tree、Block#08-#09的2個區塊組成高度1的Tree、Block#10的1個區塊組成高度0的Tree，並儲存這3棵Tree的Root(稱為Peak)，也就是G、H、10。
+
+當新的Blockhash值加入MMR結構時，會發生合併現象。
+
+           G
+         /   \
+       /       \
+     C           F           J
+   /   \       /   \       /   \
+  A     B     D     E     H     I
+ / \   / \   / \   / \   / \   / \
+00 01 02 03 04 05 06 07 08 09 10 11
+
+Block#11加入後，Block#08-#11合併為1棵高度2的Tree，合約內儲存的內容變成G、J兩個Peak。
+
+MMR的證明和驗證與一般的Merkle Tree證明流程相同，若要證明00，則額外傳入[01,B,F]做為證明，合約內進行3次hash後，將結果與G比對即可驗證。
+
