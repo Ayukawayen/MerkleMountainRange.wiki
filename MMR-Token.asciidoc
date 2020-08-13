@@ -1,0 +1,10 @@
+合約需要定期將新區塊的Hash值寫入MMR結構。
+傳送Tx至合約位址會呼叫合約的fallback function，觸發更新流程。
+這個動作需要花費gas，根據所花費的gas值，給予更新者等量的MMR Token做為回報。
+
+任何人都可以傳送Tx來協助維護合約，Tx不需要任何input data，Gas limit建議設為330000。
+
+MMR Token可以用來支付驗證手續費。
+鏈下呼叫合約的verify()函式時不需要手續費，但其他合約在鏈上呼叫verifyOnChain()函式時，每次驗證收取6000個MMR Token做為手續費。
+
+因為由維護合約產生的Token數量有限，為了避免需要驗證卻無法取得Token的情況，也可以直接用Ropsten ETH向合約換取MMR Token，價格大約是以維護合約方式取得時的兩倍。
